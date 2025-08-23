@@ -14,6 +14,10 @@ class ReservaService {
       body: reserva,
     });
   }
+
+  deleteReserva(id) {
+    return this.httpClient.delete(`/reservas/${id}`);
+  }
 }
 
 export default new ReservaService();

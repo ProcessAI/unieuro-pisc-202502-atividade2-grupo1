@@ -14,6 +14,10 @@ class StatusService {
       body: status,
     });
   }
+
+  deleteStatus(id) {
+    return this.httpClient.delete(`/status/${id}`);
+  }
 }
 
 export default new StatusService();

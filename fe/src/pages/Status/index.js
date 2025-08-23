@@ -3,16 +3,16 @@ import React, { useState, useEffect } from 'react';
 import StatusService from '../../services/StatusService';
 import Loader from '../../components/Loader';
 import toast from '../../utils/toast';
+import Input from '../../components/Input';
+import Button from '../../components/Button';
 
 import {
-  Container, Form, Input, Button, List, ListItem,
+  Container, Form, List, ListItem, DeleteButton,
 } from './styles';
 
 export default function Status() {
   const [statusList, setStatusList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-
-  // Formulário
   const [codigo, setCodigo] = useState('');
   const [descricao, setDescricao] = useState('');
 
@@ -46,24 +46,59 @@ export default function Status() {
     }
   }
 
+  async function handleDeleteStatus(statusId) {
+    try {
+      // eslint-disable-next-line no-alert
+      if (!window.confirm('Tem certeza que deseja excluir este status?')) {
+        return;
+      }
+
+      await StatusService.deleteStatus(statusId);
+
+      setStatusList((prevState) => prevState.filter((status) => status.id_status !== statusId));
+
+      toast({ type: 'success', text: 'Status excluído com sucesso!' });
+    } catch (error) {
+      toast({ type: 'danger', text: error.message });
+    }
+  }
+
   return (
     <Container>
+
       <Loader isLoading={isLoading} />
-      <h2>Gerenciar Status</h2>
+
+      <List>
+
+        <h2>Gerenciar Status</h2>
+
+        {statusList.map((status) => (
+          <ListItem key={status.id_status}>
+            <div className="info">
+              <strong>{status.codigo}</strong>
+              <span>{status.descricao}</span>
+            </div>
+
+            <DeleteButton type="button" onClick={() => handleDeleteStatus(status.id_status)}>
+              <strong>X</strong>
+            </DeleteButton>
+
+          </ListItem>
+        ))}
+
+      </List>
+
       <Form onSubmit={handleSubmit}>
+
+        <h2>Adicionar Status</h2>
+
         <Input placeholder="Código (ex: SALA_DISPONIVEL)" value={codigo} onChange={(e) => setCodigo(e.target.value)} />
+
         <Input placeholder="Descrição" value={descricao} onChange={(e) => setDescricao(e.target.value)} />
+
         <Button type="submit">Adicionar</Button>
       </Form>
 
-      <List>
-        {statusList.map((status) => (
-          <ListItem key={status.id_status}>
-            <strong>{status.codigo}</strong>
-            <span>{status.descricao}</span>
-          </ListItem>
-        ))}
-      </List>
     </Container>
   );
 }

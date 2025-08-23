@@ -53,20 +53,6 @@ export const Form = styled.form`
   margin-top: 16px; 
 `;
 
-export const Input = styled.input`
-  padding: 0.75rem;
-  border: 1px solid ${({ theme }) => theme.colors.gray[100]};
-  border-radius: 4px;
-  font-size: 1rem;
-`;
-
-export const Select = styled.select`
-  padding: 0.75rem;
-  border: 1px solid ${({ theme }) => theme.colors.gray[100]};
-  border-radius: 4px;
-  font-size: 1rem;
-`;
-
 export const DeleteButton = styled.button`
   background: transparent;
   border: none;
