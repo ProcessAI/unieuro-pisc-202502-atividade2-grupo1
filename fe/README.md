@@ -43,7 +43,7 @@ Este é o frontend da aplicação de gerenciamento de reservas, desenvolvido em 
 
 O projeto foi organizado de forma a separar as responsabilidades, facilitando a manutenção e escalabilidade.
 
-
+```
 /src
 |-- /assets
 |   |-- /styles
@@ -81,7 +81,7 @@ O projeto foi organizado de forma a separar as responsabilidades, facilitando a 
 |   |-- toast.js            # Função utilitária para disparar toasts
 |-- index.js                # Ponto de entrada da aplicação React
 |-- Routes.js               # Definição de todas as rotas da aplicação
-
+```
 
 ---
 
