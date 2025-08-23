@@ -2,6 +2,8 @@
 
 Este projeto é uma aplicação web para gerenciamento de salas, reservas, usuários e status, desenvolvida para a disciplina de PISC na Unieuro.
 
+![Uma imagem de exemplo](./assets/imagem.png)
+
 ## Estrutura
 
 - **api/**: Backend Node.js com Express e PostgreSQL.
