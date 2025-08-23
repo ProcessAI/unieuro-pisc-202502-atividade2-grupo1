@@ -8,6 +8,12 @@ class UsuarioService {
   async listUsuario() {
     return this.httpClient.get('/usuarios');
   }
+
+  createUsuario(usuario) {
+    return this.httpClient.post('/usuarios', {
+      body: usuario,
+    });
+  }
 }
 
 export default new UsuarioService();

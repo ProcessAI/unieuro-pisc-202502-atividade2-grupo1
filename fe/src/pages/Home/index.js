@@ -18,8 +18,8 @@ export default function Home() {
         setIsLoading(true);
         const [salas, usuarios, reservas] = await Promise.all([
           SalaService.listSala(),
-          UsuarioService.listUsuarios(),
-          ReservaService.listReservas(),
+          UsuarioService.listUsuario(),
+          ReservaService.listReserva(),
         ]);
 
         setCounts({

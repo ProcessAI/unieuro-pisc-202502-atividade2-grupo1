@@ -29,5 +29,5 @@ export const Toast = styled.div`
   animation: ${messageIn} 0.3s ease-in-out;
 
   /* Aplica a cor de fundo com base no tipo da mensagem */
-  background: ${({ type }) => (type === 'danger' ? '#FC5050' : '#51CA73')};
+  background: ${({ type }) => (type === 'danger' ? '#F63131' : '#51CA73')};
 `;

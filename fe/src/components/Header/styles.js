@@ -19,7 +19,7 @@ export const NavLink = styled(Link)`
   transition: background-color 0.2s ease-in-out;
 
   &:hover {
-    background-color: #61dafb;
-    color: #282c34;
+    background-color: ${({ theme }) => theme.colors.primary.main};
+    color: #fff;
   }
 `;

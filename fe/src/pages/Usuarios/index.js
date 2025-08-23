@@ -21,7 +21,7 @@ export default function Usuarios() {
   async function loadUsuarios() {
     try {
       setIsLoading(true);
-      const usuariosData = await UsuarioService.listUsuarios();
+      const usuariosData = await UsuarioService.listUsuario();
       setUsuarios(usuariosData);
     } catch (error) {
       console.error(error);

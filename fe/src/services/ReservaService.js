@@ -8,6 +8,12 @@ class ReservaService {
   async listReserva() {
     return this.httpClient.get('/reservas');
   }
+
+  createReserva(reserva) {
+    return this.httpClient.post('/reservas', {
+      body: reserva,
+    });
+  }
 }
 
 export default new ReservaService();

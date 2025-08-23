@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-one-expression-per-line */
 /* eslint-disable max-len */
 import React, { useState, useEffect } from 'react';
 
@@ -30,9 +31,9 @@ export default function Reservas() {
     try {
       setIsLoading(true);
       const [reservasData, salasData, usuariosData, statusData] = await Promise.all([
-        ReservaService.listReservas(),
+        ReservaService.listReserva(),
         SalaService.listSala(),
-        UsuarioService.listUsuarios(),
+        UsuarioService.listUsuario(),
         StatusService.listStatus(),
       ]);
       setReservas(reservasData);
@@ -95,10 +96,7 @@ export default function Reservas() {
         {reservas.map((reserva) => (
           <ListItem key={reserva.id_reserva}>
             <div>
-              <strong>{reserva.nome_sala}</strong>
-              {' '}
-              por
-              <strong>{reserva.nome_usuario}</strong>
+              <strong>{reserva.nome_sala}</strong> por <strong>{reserva.nome_usuario}</strong>
             </div>
             <small>
               {new Date(reserva.data_inicio).toLocaleString('pt-BR')}

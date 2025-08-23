@@ -8,6 +8,12 @@ class StatusService {
   async listStatus() {
     return this.httpClient.get('/status');
   }
+
+  createStatus(status) {
+    return this.httpClient.post('/status', {
+      body: status,
+    });
+  }
 }
 
 export default new StatusService();

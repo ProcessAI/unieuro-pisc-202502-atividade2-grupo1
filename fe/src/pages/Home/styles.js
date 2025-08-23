@@ -29,7 +29,7 @@ export const Card = styled.div`
   span {
     font-size: 3rem;
     font-weight: bold;
-    color: #007bff;
+    color: ${({ theme }) => theme.colors.primary.main};
   }
 
   p {

@@ -8,6 +8,12 @@ class SalaService {
   async listSala() {
     return this.httpClient.get('/salas');
   }
+
+  createSala(sala) {
+    return this.httpClient.post('/salas', {
+      body: sala,
+    });
+  }
 }
 
 export default new SalaService();
