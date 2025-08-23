@@ -9,10 +9,10 @@ Este projeto é uma aplicação web para gerenciamento de salas, reservas, usuá
 
 ## Funcionalidades
 
-- Cadastro, edição e remoção de salas.
-- Cadastro, edição e remoção de usuários.
-- Cadastro, edição e remoção de reservas.
-- Cadastro, edição e remoção de status.
+- Cadastro e remoção de salas.
+- Cadastro e remoção de usuários.
+- Cadastro e remoção de reservas.
+- Cadastro e remoção de status.
 - Validação de conflitos de reservas.
 - Interface web intuitiva para administração.
 
@@ -45,7 +45,7 @@ A API estará disponível em `http://localhost:3001`.
 ```sh
 cd fe
 npm install
-npm start
+npm run start
 ```
 Acesse `http://localhost:3000` no navegador.
 
