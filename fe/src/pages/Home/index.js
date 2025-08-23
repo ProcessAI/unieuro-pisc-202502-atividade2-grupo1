@@ -38,19 +38,24 @@ export default function Home() {
 
   return (
     <Container>
+
       <Loader isLoading={isLoading} />
+
       <h1>Dashboard</h1>
+
       <CardGrid>
         <Card>
           <h2>Salas</h2>
           <span>{counts.salas}</span>
           <p>Cadastradas</p>
         </Card>
+
         <Card>
           <h2>Usuários</h2>
           <span>{counts.usuarios}</span>
           <p>Cadastrados</p>
         </Card>
+
         <Card>
           <h2>Reservas</h2>
           <span>{counts.reservas}</span>

@@ -23,12 +23,12 @@ export const Input = styled.input`
 export const Button = styled.button`
   padding: 0.75rem 1.5rem;
   border: none;
-  background-color: #007bff;
+  background-color: ${({ theme }) => theme.colors.primary.main};
   color: white;
   border-radius: 4px;
   font-size: 1rem;
   cursor: pointer;
-  &:hover { background-color: #0056b3; }
+  &:hover { background-color: ${({ theme }) => theme.colors.primary.dark}; }
 `;
 
 export const List = styled.ul`

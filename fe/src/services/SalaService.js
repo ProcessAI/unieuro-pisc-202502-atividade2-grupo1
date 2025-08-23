@@ -14,6 +14,10 @@ class SalaService {
       body: sala,
     });
   }
+
+  deleteSala(id) {
+    return this.httpClient.delete(`/salas/${id}`);
+  }
 }
 
 export default new SalaService();

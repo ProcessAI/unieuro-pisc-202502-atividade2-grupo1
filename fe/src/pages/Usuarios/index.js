@@ -54,15 +54,21 @@ export default function Usuarios() {
   return (
     <Container>
       <Loader isLoading={isLoading} />
+
       <h2>Gerenciar Usuários</h2>
+
       <Form onSubmit={handleSubmit}>
         <Input placeholder="Nome Completo" value={nome} onChange={(e) => setNome(e.target.value)} />
+
         <Input type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
+
         <Input placeholder="Telefone" value={telefone} onChange={(e) => setTelefone(e.target.value)} />
+
         <Select value={tipoUsuario} onChange={(e) => setTipoUsuario(e.target.value)}>
           <option value="comum">Comum</option>
           <option value="administrador">Administrador</option>
         </Select>
+
         <Button type="submit">Adicionar</Button>
       </Form>
 
@@ -71,6 +77,8 @@ export default function Usuarios() {
           <ListItem key={usuario.id_usuario}>
             <strong>{usuario.nome}</strong>
             <span>{usuario.email}</span>
+            <span>{usuario.telefone}</span>
+            <span>{usuario.tipo_usuario}</span>
           </ListItem>
         ))}
       </List>

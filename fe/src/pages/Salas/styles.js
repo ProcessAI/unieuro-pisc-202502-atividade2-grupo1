@@ -1,43 +1,24 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  h2 { margin-bottom: 1.5rem; }
-`;
-
-export const Form = styled.form`
   display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  flex-direction: column;
   align-items: center;
-`;
 
-export const Input = styled.input`
-  padding: 0.75rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 1rem;
-`;
-
-export const Select = styled.select`
-  padding: 0.75rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 1rem;
-`;
-
-export const Button = styled.button`
-  padding: 0.75rem 1.5rem;
-  border: none;
-  background-color: ${({ theme }) => theme.colors.primary.main};
-  color: white;
-  border-radius: 4px;
-  font-size: 1rem;
-  cursor: pointer;
-  &:hover { background-color: ${({ theme }) => theme.colors.primary.dark};
+    h2 {
+    text-align: center;
+  }
 `;
 
 export const List = styled.ul`
+  width: 100%;
+  max-width: 500px;
   list-style: none;
+  border-bottom: 2px solid ${({ theme }) => theme.colors.gray[100]};
+
+  h2 {
+    margin-bottom: 16px;
+  }
 `;
 
 export const ListItem = styled.li`
@@ -49,4 +30,51 @@ export const ListItem = styled.li`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
+
+  .info {
+    strong {
+      display: block;
+      color: ${({ theme }) => theme.colors.gray[900]};
+    }
+
+    span {
+      font-size: 0.9rem;
+      color: ${({ theme }) => theme.colors.gray[200]};
+    }
+  }
+`;
+
+export const Form = styled.form`
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px; 
+`;
+
+export const Input = styled.input`
+  padding: 0.75rem;
+  border: 1px solid ${({ theme }) => theme.colors.gray[100]};
+  border-radius: 4px;
+  font-size: 1rem;
+`;
+
+export const Select = styled.select`
+  padding: 0.75rem;
+  border: 1px solid ${({ theme }) => theme.colors.gray[100]};
+  border-radius: 4px;
+  font-size: 1rem;
+`;
+
+export const DeleteButton = styled.button`
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: ${({ theme }) => theme.colors.danger.main};
+  transition: color 0.2s ease-in;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.danger.dark};
+  }
 `;
