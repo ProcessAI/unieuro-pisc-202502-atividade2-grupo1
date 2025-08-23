@@ -6,6 +6,7 @@ import toast from '../../utils/toast';
 import Loader from '../../components/Loader';
 import Input from '../../components/Input';
 import Button from '../../components/Button';
+import Modal from '../../components/Modal'; // Importa o Modal
 
 import {
   Container, Form, List, ListItem, DeleteButton, ErrorContainer, EmptyListContainer,
@@ -16,6 +17,10 @@ export default function Status() {
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
+  // Estados para controlar o Modal
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [statusBeingDeleted, setStatusBeingDeleted] = useState(null);
+
   // Formulário
   const [codigo, setCodigo] = useState('');
   const [descricao, setDescricao] = useState('');
@@ -24,7 +29,6 @@ export default function Status() {
     try {
       setIsLoading(true);
       setHasError(false);
-
       const statusData = await StatusService.listStatus();
       setStatusList(statusData);
     } catch (error) {
@@ -53,21 +57,45 @@ export default function Status() {
     }
   }
 
-  async function handleDeleteStatus(statusId) {
+  // Funções para controlar o Modal
+  function handleDeleteStatus(status) {
+    setStatusBeingDeleted(status);
+    setIsDeleteModalVisible(true);
+  }
+
+  function handleCloseDeleteModal() {
+    setIsDeleteModalVisible(false);
+    setStatusBeingDeleted(null);
+  }
+
+  async function handleConfirmDeleteStatus() {
     try {
-      // eslint-disable-next-line no-alert
-      if (!window.confirm('Tem certeza que deseja excluir este status?')) return;
-      await StatusService.deleteStatus(statusId);
-      setStatusList((prevState) => prevState.filter((status) => status.id_status !== statusId));
+      await StatusService.deleteStatus(statusBeingDeleted.id_status);
+      setStatusList((prevState) => prevState.filter(
+        (status) => status.id_status !== statusBeingDeleted.id_status,
+      ));
       toast({ type: 'success', text: 'Status excluído com sucesso!' });
     } catch (error) {
       toast({ type: 'danger', text: error.message });
+    } finally {
+      handleCloseDeleteModal();
     }
   }
 
   return (
     <Container>
       <Loader isLoading={isLoading} />
+
+      <Modal
+        danger
+        visible={isDeleteModalVisible}
+        title={`Tem certeza que deseja excluir o status "${statusBeingDeleted?.codigo}"?`}
+        confirmLabel="Excluir"
+        onConfirm={handleConfirmDeleteStatus}
+        onCancel={handleCloseDeleteModal}
+      >
+        <p>Esta ação não poderá ser desfeita.</p>
+      </Modal>
 
       <h2>Gerenciar Status</h2>
 
@@ -88,7 +116,7 @@ export default function Status() {
                     <strong>{status.codigo}</strong>
                     <span>{status.descricao}</span>
                   </div>
-                  <DeleteButton type="button" onClick={() => handleDeleteStatus(status.id_status)}>
+                  <DeleteButton type="button" onClick={() => handleDeleteStatus(status)}>
                     <strong>X</strong>
                   </DeleteButton>
                 </ListItem>

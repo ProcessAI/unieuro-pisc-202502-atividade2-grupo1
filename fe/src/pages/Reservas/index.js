@@ -11,6 +11,7 @@ import Loader from '../../components/Loader';
 import Input from '../../components/Input';
 import Select from '../../components/Select';
 import Button from '../../components/Button';
+import Modal from '../../components/Modal'; // Importa o Modal
 
 import {
   Container, Form, List, ListItem, DeleteButton, ErrorContainer, EmptyListContainer,
@@ -23,6 +24,12 @@ export default function Reservas() {
   const [statusList, setStatusList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+
+  // Estados para controlar o Modal
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [reservaBeingDeleted, setReservaBeingDeleted] = useState(null);
+
+  // Formulário
   const [idSala, setIdSala] = useState('');
   const [idUsuario, setIdUsuario] = useState('');
   const [idStatus, setIdStatus] = useState('');
@@ -33,19 +40,16 @@ export default function Reservas() {
     try {
       setIsLoading(true);
       setHasError(false);
-
       const [reservasData, salasData, usuariosData, statusData] = await Promise.all([
         ReservaService.listReserva(),
         SalaService.listSala(),
         UsuarioService.listUsuario(),
         StatusService.listStatus(),
       ]);
-
       setReservas(reservasData);
       setSalas(salasData);
       setUsuarios(usuariosData);
       setStatusList(statusData);
-
       if (salasData.length > 0) setIdSala(salasData[0].id_sala);
       if (usuariosData.length > 0) setIdUsuario(usuariosData[0].id_usuario);
       if (statusData.length > 0) setIdStatus(statusData[0].id_status);
@@ -79,21 +83,45 @@ export default function Reservas() {
     }
   }
 
-  async function handleDeleteReserva(reservaId) {
+  // Funções para controlar o Modal
+  function handleDeleteReserva(reserva) {
+    setReservaBeingDeleted(reserva);
+    setIsDeleteModalVisible(true);
+  }
+
+  function handleCloseDeleteModal() {
+    setIsDeleteModalVisible(false);
+    setReservaBeingDeleted(null);
+  }
+
+  async function handleConfirmDeleteReserva() {
     try {
-      // eslint-disable-next-line no-alert
-      if (!window.confirm('Tem certeza que deseja excluir esta reserva?')) return;
-      await ReservaService.deleteReserva(reservaId);
-      setReservas((prevState) => prevState.filter((reserva) => reserva.id_reserva !== reservaId));
+      await ReservaService.deleteReserva(reservaBeingDeleted.id_reserva);
+      setReservas((prevState) => prevState.filter(
+        (reserva) => reserva.id_reserva !== reservaBeingDeleted.id_reserva,
+      ));
       toast({ type: 'success', text: 'Reserva excluída com sucesso!' });
     } catch (error) {
       toast({ type: 'danger', text: error.message });
+    } finally {
+      handleCloseDeleteModal();
     }
   }
 
   return (
     <Container>
       <Loader isLoading={isLoading} />
+
+      <Modal
+        danger
+        visible={isDeleteModalVisible}
+        title="Tem certeza que deseja excluir esta reserva?"
+        confirmLabel="Excluir"
+        onConfirm={handleConfirmDeleteReserva}
+        onCancel={handleCloseDeleteModal}
+      >
+        <p>Esta ação não poderá ser desfeita.</p>
+      </Modal>
 
       <h2>Gerenciar Reservas</h2>
 
@@ -125,7 +153,7 @@ export default function Reservas() {
                       {new Date(reserva.data_fim).toLocaleString('pt-BR')}
                     </span>
                   </div>
-                  <DeleteButton type="button" onClick={() => handleDeleteReserva(reserva.id_reserva)}>
+                  <DeleteButton type="button" onClick={() => handleDeleteReserva(reserva)}>
                     <strong>X</strong>
                   </DeleteButton>
                 </ListItem>
@@ -140,27 +168,19 @@ export default function Reservas() {
           )}
 
           <Form onSubmit={handleSubmit}>
-
             <h2>Adicionar Reserva</h2>
-
             <Select value={idSala} onChange={(e) => setIdSala(e.target.value)}>
               {salas.map((sala) => <option key={sala.id_sala} value={sala.id_sala}>{sala.nome}</option>)}
             </Select>
-
             <Select value={idUsuario} onChange={(e) => setIdUsuario(e.target.value)}>
               {usuarios.map((usuario) => <option key={usuario.id_usuario} value={usuario.id_usuario}>{usuario.nome}</option>)}
             </Select>
-
             <Select value={idStatus} onChange={(e) => setIdStatus(e.target.value)}>
               {statusList.map((status) => <option key={status.id_status} value={status.id_status}>{status.descricao}</option>)}
             </Select>
-
             <Input type="datetime-local" value={dataInicio} onChange={(e) => setDataInicio(e.target.value)} />
-
             <Input type="datetime-local" value={dataFim} onChange={(e) => setDataFim(e.target.value)} />
-
             <Button type="submit">Adicionar</Button>
-
           </Form>
         </>
       )}

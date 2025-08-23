@@ -8,6 +8,7 @@ import Loader from '../../components/Loader';
 import Input from '../../components/Input';
 import Select from '../../components/Select';
 import Button from '../../components/Button';
+import Modal from '../../components/Modal';
 
 import {
   Container, Form, List, ListItem, DeleteButton, ErrorContainer, EmptyListContainer,
@@ -18,6 +19,12 @@ export default function Salas() {
   const [statusList, setStatusList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+
+  // Estados para controlar o Modal
+  const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+  const [salaBeingDeleted, setSalaBeingDeleted] = useState(null);
+
+  // Formulário
   const [nome, setNome] = useState('');
   const [capacidade, setCapacidade] = useState('');
   const [idStatus, setIdStatus] = useState('');
@@ -25,7 +32,7 @@ export default function Salas() {
   const loadData = useCallback(async () => {
     try {
       setIsLoading(true);
-      setHasError(false); // Reseta o erro a cada nova tentativa
+      setHasError(false);
 
       const [salasData, statusData] = await Promise.all([
         SalaService.listSala(),
@@ -38,7 +45,7 @@ export default function Salas() {
         setIdStatus(statusData[0].id_status);
       }
     } catch (error) {
-      setHasError(true); // Ativa o estado de erro se a API falhar
+      setHasError(true);
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -63,21 +70,47 @@ export default function Salas() {
     }
   }
 
-  async function handleDeleteSala(salaId) {
+  // Funções para controlar o Modal
+  function handleDeleteSala(sala) {
+    setSalaBeingDeleted(sala);
+    setIsDeleteModalVisible(true);
+  }
+
+  function handleCloseDeleteModal() {
+    setIsDeleteModalVisible(false);
+    setSalaBeingDeleted(null);
+  }
+
+  async function handleConfirmDeleteSala() {
     try {
-      // eslint-disable-next-line no-alert
-      if (!window.confirm('Tem certeza que deseja excluir esta sala?')) return;
-      await SalaService.deleteSala(salaId);
-      setSalas((prevState) => prevState.filter((sala) => sala.id_sala !== salaId));
+      await SalaService.deleteSala(salaBeingDeleted.id_sala);
+
+      setSalas((prevState) => prevState.filter(
+        (sala) => sala.id_sala !== salaBeingDeleted.id_sala,
+      ));
+
       toast({ type: 'success', text: 'Sala excluída com sucesso!' });
     } catch (error) {
       toast({ type: 'danger', text: error.message });
+    } finally {
+      handleCloseDeleteModal();
     }
   }
 
   return (
     <Container>
       <Loader isLoading={isLoading} />
+
+      <Modal
+        danger
+        visible={isDeleteModalVisible}
+        title={`Tem certeza que deseja excluir a sala "${salaBeingDeleted?.nome}"?`}
+        confirmLabel="Excluir"
+        onConfirm={handleConfirmDeleteSala}
+        onCancel={handleCloseDeleteModal}
+      >
+        <p>Esta ação não poderá ser desfeita.</p>
+      </Modal>
 
       <h2>Gerenciar Salas</h2>
 
@@ -101,7 +134,7 @@ export default function Salas() {
                       {sala.capacidade}
                     </span>
                   </div>
-                  <DeleteButton type="button" onClick={() => handleDeleteSala(sala.id_sala)}>
+                  <DeleteButton type="button" onClick={() => handleDeleteSala(sala)}>
                     <strong>X</strong>
                   </DeleteButton>
                 </ListItem>
@@ -110,9 +143,7 @@ export default function Salas() {
           )}
 
           {!isLoading && salas.length === 0 && (
-            <EmptyListContainer>
-              <p>Nenhuma sala cadastrada.</p>
-            </EmptyListContainer>
+            <EmptyListContainer><p>Nenhuma sala cadastrada.</p></EmptyListContainer>
           )}
 
           <Form onSubmit={handleSubmit}>
@@ -130,7 +161,6 @@ export default function Salas() {
             </Select>
 
             <Button type="submit">Adicionar</Button>
-
           </Form>
         </>
       )}
