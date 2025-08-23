@@ -2,10 +2,10 @@ export default {
   colors: {
     background: '#F6F5FC',
     primary: {
-      lighter: '#D1FAE5',
-      light: '#34D399',
-      main: '#10B981',
-      dark: '#059669',
+      lighter: '#E9ECEF',
+      light: '#ADB5BD',
+      main: '#495057',
+      dark: '#212529',
     },
     gray: {
       900: '#222222',
