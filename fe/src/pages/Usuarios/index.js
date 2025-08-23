@@ -1,77 +1,79 @@
 import React, { useState, useEffect } from 'react';
-import api from '../../services';
 
-export default function UsuariosPage() {
+import UsuarioService from '../../services/UsuarioService';
+import Loader from '../../components/Loader';
+import toast from '../../utils/toast';
+
+import {
+  Container, Form, Input, Select, Button, List, ListItem,
+} from './styles';
+
+export default function Usuarios() {
   const [usuarios, setUsuarios] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Estados para o formulário
+  // Formulário
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
-  const [tipoUsuario, setTipoUsuario] = useState('comum'); // Valor padrão
+  const [tipoUsuario, setTipoUsuario] = useState('comum');
 
-  const fetchData = async () => {
-    setIsLoading(true);
+  async function loadUsuarios() {
     try {
-      const response = await api.get('/usuarios');
-      setUsuarios(response.data);
+      setIsLoading(true);
+      const usuariosData = await UsuarioService.listUsuarios();
+      setUsuarios(usuariosData);
     } catch (error) {
-      console.error("Erro ao buscar usuários:", error);
+      console.error(error);
     } finally {
       setIsLoading(false);
     }
-  };
+  }
 
   useEffect(() => {
-    fetchData();
+    loadUsuarios();
   }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!nome || !email) {
-      alert('Nome e E-mail são obrigatórios.');
-      return;
-    }
+  async function handleSubmit(event) {
+    event.preventDefault();
     try {
-      const novoUsuario = { nome, email, telefone, tipo_usuario: tipoUsuario };
-      await api.post('/usuarios', novoUsuario);
-      alert('Usuário adicionado com sucesso!');
-      // Limpa o formulário e recarrega a lista
+      const usuario = {
+        nome, email, telefone, tipo_usuario: tipoUsuario,
+      };
+      await UsuarioService.createUsuario(usuario);
       setNome('');
       setEmail('');
       setTelefone('');
-      fetchData();
+      loadUsuarios();
+      toast({ type: 'success', text: 'Sala adicionada com sucesso!' });
     } catch (error) {
-      console.error("Erro ao adicionar usuário:", error);
-      alert('Erro ao adicionar usuário. Verifique se o e-mail já está em uso.');
+      toast({ type: 'danger', text: error.message });
     }
-  };
-
-  if (isLoading) return <p>Carregando...</p>;
+  }
 
   return (
-    <div>
+    <Container>
+      <Loader isLoading={isLoading} />
       <h2>Gerenciar Usuários</h2>
-      {/* Formulário de Adição */}
-      <form onSubmit={handleSubmit} style={{ marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'center' }}>
-        <input type="text" placeholder="Nome Completo" value={nome} onChange={(e) => setNome(e.target.value)} required />
-        <input type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <input type="tel" placeholder="Telefone" value={telefone} onChange={(e) => setTelefone(e.target.value)} />
-        <select value={tipoUsuario} onChange={(e) => setTipoUsuario(e.target.value)}>
+      <Form onSubmit={handleSubmit}>
+        <Input placeholder="Nome Completo" value={nome} onChange={(e) => setNome(e.target.value)} />
+        <Input type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Input placeholder="Telefone" value={telefone} onChange={(e) => setTelefone(e.target.value)} />
+        <Select value={tipoUsuario} onChange={(e) => setTipoUsuario(e.target.value)}>
           <option value="comum">Comum</option>
           <option value="administrador">Administrador</option>
-        </select>
-        <button type="submit">Adicionar Usuário</button>
-      </form>
+        </Select>
+        <Button type="submit">Adicionar</Button>
+      </Form>
 
-      {/* Lista de Usuários */}
-      <h3>Usuários Cadastrados</h3>
-      <ul>
-        {usuarios.map(usuario => (
-          <li key={usuario.id_usuario}>{usuario.nome} - {usuario.email}</li>
+      <List>
+        {usuarios.map((usuario) => (
+          <ListItem key={usuario.id_usuario}>
+            <strong>{usuario.nome}</strong>
+            <span>{usuario.email}</span>
+          </ListItem>
         ))}
-      </ul>
-    </div>
+      </List>
+    </Container>
   );
 }

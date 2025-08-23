@@ -1,25 +1,19 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { Switch, Route } from 'react-router-dom';
 
-// Importando com os caminhos completos e corretos
-import Layout from './pages/Layout/index.js';
-import Home from './pages/Home/index.js';
-import SalasPage from './pages/Salas/index.js';
-import UsuariosPage from './pages/Usuarios/index.js';
-import ReservasPage from './pages/Reservas/index.js';
-import StatusPage from './pages/Status/index.js';
+import Home from './pages/Home';
+import SalasPage from './pages/Salas';
+import UsuariosPage from './pages/Usuarios';
+import ReservasPage from './pages/Reservas';
+import StatusPage from './pages/Status';
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <Layout />,
-    children: [
-      { path: '/', element: <Home /> },
-      { path: '/salas', element: <SalasPage /> },
-      { path: '/usuarios', element: <UsuariosPage /> },
-      { path: '/reservas', element: <ReservasPage /> },
-      { path: '/status', element: <StatusPage /> },
-    ],
-  },
-]);
-
-export default router;
+export default function Routes() {
+  return (
+    <Switch>
+      <Route path="/" exact component={Home} />
+      <Route path="/salas" component={SalasPage} />
+      <Route path="/usuarios" component={UsuariosPage} />
+      <Route path="/reservas" component={ReservasPage} />
+      <Route path="/status" component={StatusPage} />
+    </Switch>
+  );
+}

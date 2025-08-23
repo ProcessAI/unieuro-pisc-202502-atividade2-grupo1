@@ -1,69 +1,69 @@
 import React, { useState, useEffect } from 'react';
-import api from '../../services';
 
-export default function StatusPage() {
+import StatusService from '../../services/StatusService';
+import Loader from '../../components/Loader';
+import toast from '../../utils/toast';
+
+import {
+  Container, Form, Input, Button, List, ListItem,
+} from './styles';
+
+export default function Status() {
   const [statusList, setStatusList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Estados para o formulário
+  // Formulário
   const [codigo, setCodigo] = useState('');
   const [descricao, setDescricao] = useState('');
 
-  const fetchData = async () => {
-    setIsLoading(true);
+  async function loadStatus() {
     try {
-      const response = await api.get('/status');
-      setStatusList(response.data);
+      setIsLoading(true);
+      const statusData = await StatusService.listStatus();
+      setStatusList(statusData);
     } catch (error) {
-      console.error("Erro ao buscar status:", error);
+      console.error(error);
     } finally {
       setIsLoading(false);
     }
-  };
+  }
 
   useEffect(() => {
-    fetchData();
+    loadStatus();
   }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!codigo || !descricao) {
-      alert('Código e Descrição são obrigatórios.');
-      return;
-    }
+  async function handleSubmit(event) {
+    event.preventDefault();
     try {
-      const novoStatus = { codigo, descricao };
-      await api.post('/status', novoStatus);
-      alert('Status adicionado com sucesso!');
-      // Limpa o formulário e recarrega a lista
+      const status = { codigo, descricao };
+      await StatusService.createStatus(status);
       setCodigo('');
       setDescricao('');
-      fetchData();
+      loadStatus();
+      toast({ type: 'success', text: 'Sala adicionada com sucesso!' });
     } catch (error) {
-      console.error("Erro ao adicionar status:", error);
-      alert('Erro ao adicionar status. Verifique se o código já existe.');
+      toast({ type: 'danger', text: error.message });
     }
-  };
-
-  if (isLoading) return <p>Carregando...</p>;
+  }
 
   return (
-    <div>
+    <Container>
+      <Loader isLoading={isLoading} />
       <h2>Gerenciar Status</h2>
-      {/* Formulário de Adição */}
-      <form onSubmit={handleSubmit} style={{ marginBottom: '2rem', display: 'flex', gap: '1rem' }}>
-        <input type="text" placeholder="Código (ex: SALA_LIVRE)" value={codigo} onChange={(e) => setCodigo(e.target.value)} required />
-        <input type="text" placeholder="Descrição" value={descricao} onChange={(e) => setDescricao(e.target.value)} required />
-        <button type="submit">Adicionar Status</button>
-      </form>
+      <Form onSubmit={handleSubmit}>
+        <Input placeholder="Código (ex: SALA_DISPONIVEL)" value={codigo} onChange={(e) => setCodigo(e.target.value)} />
+        <Input placeholder="Descrição" value={descricao} onChange={(e) => setDescricao(e.target.value)} />
+        <Button type="submit">Adicionar</Button>
+      </Form>
 
-      {/* Lista de Status */}
-      <h3>Status Cadastrados</h3>
-      <ul>
-        {statusList.map(status => (
-          <li key={status.id_status}><strong>{status.codigo}</strong>: {status.descricao}</li>
+      <List>
+        {statusList.map((status) => (
+          <ListItem key={status.id_status}>
+            <strong>{status.codigo}</strong>
+            <span>{status.descricao}</span>
+          </ListItem>
         ))}
-      </ul>
-    </div>
+      </List>
+    </Container>
   );
 }
