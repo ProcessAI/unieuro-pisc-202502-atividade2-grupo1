@@ -15,12 +15,15 @@ export default function Home() {
   useEffect(() => {
     async function loadCounts() {
       try {
-        setIsLoading(true);
-        const [salas, usuarios, reservas] = await Promise.all([
+        const results = await Promise.allSettled([
           SalaService.listSala(),
           UsuarioService.listUsuario(),
           ReservaService.listReserva(),
         ]);
+
+        const [salas, usuarios, reservas] = results.map((result) => (
+          result.status === 'fulfilled' ? result.value : []
+        ));
 
         setCounts({
           salas: salas.length,
@@ -38,7 +41,6 @@ export default function Home() {
 
   return (
     <Container>
-
       <Loader isLoading={isLoading} />
 
       <h1>Dashboard</h1>

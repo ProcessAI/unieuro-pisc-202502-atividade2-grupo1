@@ -1,9 +1,9 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  h1 {
+  > h1 {
     font-size: 2rem;
-    color: #333;
+    color: ${({ theme }) => theme.colors.gray[900]};
     margin-bottom: 2rem;
   }
 `;
@@ -20,9 +20,15 @@ export const Card = styled.div`
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   text-align: center;
+  
+  transition: all 0.2s ease-in-out;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
 
   h2 {
-    color: #555;
+    color: ${({ theme }) => theme.colors.gray[900]};
     margin-bottom: 1rem;
   }
 
@@ -33,7 +39,7 @@ export const Card = styled.div`
   }
 
   p {
-    color: #777;
+    color: ${({ theme }) => theme.colors.gray[200]};
     margin-top: 0.5rem;
   }
 `;

@@ -5,8 +5,11 @@ export const Container = styled.div`
   flex-direction: column;
   align-items: center;
 
-    h2 {
+  > h2 {
+    width: 100%;
+    max-width: 500px;
     text-align: center;
+    margin-bottom: 1rem;
   }
 `;
 
@@ -14,11 +17,7 @@ export const List = styled.ul`
   width: 100%;
   max-width: 500px;
   list-style: none;
-  border-bottom: 2px solid ${({ theme }) => theme.colors.gray[100]};
-
-  h2 {
-    margin-bottom: 16px;
-  }
+  padding: 0;
 `;
 
 export const ListItem = styled.li`
@@ -32,8 +31,11 @@ export const ListItem = styled.li`
   margin-bottom: 1rem;
 
   .info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
     strong {
-      display: block;
       color: ${({ theme }) => theme.colors.gray[900]};
     }
 
@@ -50,7 +52,9 @@ export const Form = styled.form`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-top: 16px; 
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid ${({ theme }) => theme.colors.gray[100]};
 `;
 
 export const DeleteButton = styled.button`
@@ -63,4 +67,26 @@ export const DeleteButton = styled.button`
   &:hover {
     color: ${({ theme }) => theme.colors.danger.dark};
   }
+`;
+
+export const ErrorContainer = styled.div`
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+
+  strong {
+    color: ${({ theme }) => theme.colors.danger.main};
+  }
+`;
+
+export const EmptyListContainer = styled.div`
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  color: ${({ theme }) => theme.colors.gray[200]};
+  margin-top: 1rem;
 `;
