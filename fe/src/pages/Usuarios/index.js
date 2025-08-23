@@ -1,18 +1,20 @@
 import React, { useState, useEffect } from 'react';
 
 import UsuarioService from '../../services/UsuarioService';
-import Loader from '../../components/Loader';
 import toast from '../../utils/toast';
 
+import Loader from '../../components/Loader';
+import Input from '../../components/Input';
+import Select from '../../components/Select';
+import Button from '../../components/Button';
+
 import {
-  Container, Form, Input, Select, Button, List, ListItem,
+  Container, Form, List, ListItem, DeleteButton,
 } from './styles';
 
 export default function Usuarios() {
   const [usuarios, setUsuarios] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-
-  // Formulário
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
@@ -51,13 +53,49 @@ export default function Usuarios() {
     }
   }
 
+  async function handleDeleteUsuario(usuarioId) {
+    try {
+      if (!window.confirm('Tem certeza que deseja excluir este usuário?')) {
+        return;
+      }
+
+      await UsuarioService.deleteUsuario(usuarioId);
+
+      setUsuarios((prevState) => prevState.filter((usuario) => usuario.id_usuario !== usuarioId));
+
+      toast({ type: 'success', text: 'Usuário excluído com sucesso!' });
+    } catch (error) {
+      toast({ type: 'danger', text: error.message });
+    }
+  }
+
   return (
     <Container>
       <Loader isLoading={isLoading} />
 
-      <h2>Gerenciar Usuários</h2>
+      <List>
+        <h2>Gerenciar Usuários</h2>
+
+        {usuarios.map((usuario) => (
+          <ListItem key={usuario.id_usuario}>
+            <div className="info">
+              <strong>{usuario.nome}</strong>
+              <small>{usuario.tipo_usuario}</small>
+              <span>{usuario.email}</span>
+              <span>{usuario.telefone}</span>
+            </div>
+
+            <DeleteButton type="button" onClick={() => handleDeleteUsuario(usuario.id_usuario)}>
+              <strong>X</strong>
+            </DeleteButton>
+          </ListItem>
+        ))}
+      </List>
 
       <Form onSubmit={handleSubmit}>
+
+        <h2>Gerenciar Usuários</h2>
+
         <Input placeholder="Nome Completo" value={nome} onChange={(e) => setNome(e.target.value)} />
 
         <Input type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -72,16 +110,6 @@ export default function Usuarios() {
         <Button type="submit">Adicionar</Button>
       </Form>
 
-      <List>
-        {usuarios.map((usuario) => (
-          <ListItem key={usuario.id_usuario}>
-            <strong>{usuario.nome}</strong>
-            <span>{usuario.email}</span>
-            <span>{usuario.telefone}</span>
-            <span>{usuario.tipo_usuario}</span>
-          </ListItem>
-        ))}
-      </List>
     </Container>
   );
 }

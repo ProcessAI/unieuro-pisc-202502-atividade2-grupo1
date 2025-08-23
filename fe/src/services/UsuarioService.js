@@ -14,6 +14,10 @@ class UsuarioService {
       body: usuario,
     });
   }
+
+  deleteUsuario(id) {
+    return this.httpClient.delete(`/usuarios/${id}`);
+  }
 }
 
 export default new UsuarioService();
