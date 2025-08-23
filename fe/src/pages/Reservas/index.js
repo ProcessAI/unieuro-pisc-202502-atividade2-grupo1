@@ -11,7 +11,7 @@ import Loader from '../../components/Loader';
 import Input from '../../components/Input';
 import Select from '../../components/Select';
 import Button from '../../components/Button';
-import Modal from '../../components/Modal'; // Importa o Modal
+import Modal from '../../components/Modal';
 
 import {
   Container, Form, List, ListItem, DeleteButton, ErrorContainer, EmptyListContainer,
@@ -139,6 +139,7 @@ export default function Reservas() {
               {reservas.map((reserva) => (
                 <ListItem key={reserva.id_reserva}>
                   <div className="info">
+
                     <div className="title">
                       <strong>
                         {reserva.nome_sala}
@@ -147,15 +148,19 @@ export default function Reservas() {
                       </strong>
                       <small>{reserva.nome_usuario}</small>
                     </div>
+
                     <span>
                       {new Date(reserva.data_inicio).toLocaleString('pt-BR')}
                       {' até '}
                       {new Date(reserva.data_fim).toLocaleString('pt-BR')}
                     </span>
+
                   </div>
+
                   <DeleteButton type="button" onClick={() => handleDeleteReserva(reserva)}>
                     <strong>X</strong>
                   </DeleteButton>
+
                 </ListItem>
               ))}
             </List>
@@ -168,19 +173,27 @@ export default function Reservas() {
           )}
 
           <Form onSubmit={handleSubmit}>
+
             <h2>Adicionar Reserva</h2>
+
             <Select value={idSala} onChange={(e) => setIdSala(e.target.value)}>
               {salas.map((sala) => <option key={sala.id_sala} value={sala.id_sala}>{sala.nome}</option>)}
             </Select>
+
             <Select value={idUsuario} onChange={(e) => setIdUsuario(e.target.value)}>
               {usuarios.map((usuario) => <option key={usuario.id_usuario} value={usuario.id_usuario}>{usuario.nome}</option>)}
             </Select>
+
             <Select value={idStatus} onChange={(e) => setIdStatus(e.target.value)}>
               {statusList.map((status) => <option key={status.id_status} value={status.id_status}>{status.descricao}</option>)}
             </Select>
+
             <Input type="datetime-local" value={dataInicio} onChange={(e) => setDataInicio(e.target.value)} />
+
             <Input type="datetime-local" value={dataFim} onChange={(e) => setDataFim(e.target.value)} />
+
             <Button type="submit">Adicionar</Button>
+
           </Form>
         </>
       )}

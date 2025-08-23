@@ -127,6 +127,7 @@ export default function Salas() {
             <List>
               {salas.map((sala) => (
                 <ListItem key={sala.id_sala}>
+
                   <div className="info">
                     <strong>{sala.nome}</strong>
                     <span>
@@ -134,9 +135,11 @@ export default function Salas() {
                       {sala.capacidade}
                     </span>
                   </div>
+
                   <DeleteButton type="button" onClick={() => handleDeleteSala(sala)}>
                     <strong>X</strong>
                   </DeleteButton>
+
                 </ListItem>
               ))}
             </List>

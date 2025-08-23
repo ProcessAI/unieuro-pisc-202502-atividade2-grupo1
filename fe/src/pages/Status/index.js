@@ -6,7 +6,7 @@ import toast from '../../utils/toast';
 import Loader from '../../components/Loader';
 import Input from '../../components/Input';
 import Button from '../../components/Button';
-import Modal from '../../components/Modal'; // Importa o Modal
+import Modal from '../../components/Modal';
 
 import {
   Container, Form, List, ListItem, DeleteButton, ErrorContainer, EmptyListContainer,
@@ -112,13 +112,16 @@ export default function Status() {
             <List>
               {statusList.map((status) => (
                 <ListItem key={status.id_status}>
+
                   <div className="info">
                     <strong>{status.codigo}</strong>
                     <span>{status.descricao}</span>
                   </div>
+
                   <DeleteButton type="button" onClick={() => handleDeleteStatus(status)}>
                     <strong>X</strong>
                   </DeleteButton>
+
                 </ListItem>
               ))}
             </List>
@@ -131,10 +134,15 @@ export default function Status() {
           )}
 
           <Form onSubmit={handleSubmit}>
+
             <h2>Adicionar Status</h2>
+
             <Input placeholder="Código (ex: SALA_DISPONIVEL)" value={codigo} onChange={(e) => setCodigo(e.target.value)} />
+
             <Input placeholder="Descrição" value={descricao} onChange={(e) => setDescricao(e.target.value)} />
+
             <Button type="submit">Adicionar</Button>
+
           </Form>
         </>
       )}

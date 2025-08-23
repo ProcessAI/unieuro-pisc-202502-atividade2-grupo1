@@ -8,6 +8,7 @@ import Input from '../../components/Input';
 import Select from '../../components/Select';
 import Button from '../../components/Button';
 import Modal from '../../components/Modal';
+
 import {
   Container, Form, List, ListItem, DeleteButton, ErrorContainer, EmptyListContainer,
 } from './styles';
@@ -118,15 +119,18 @@ export default function Usuarios() {
             <List>
               {usuarios.map((usuario) => (
                 <ListItem key={usuario.id_usuario}>
+
                   <div className="info">
                     <strong>{usuario.nome}</strong>
                     <small>{usuario.tipo_usuario}</small>
                     <span>{usuario.email}</span>
                     <span>{usuario.telefone}</span>
                   </div>
+
                   <DeleteButton type="button" onClick={() => handleDeleteUsuario(usuario)}>
                     <strong>X</strong>
                   </DeleteButton>
+
                 </ListItem>
               ))}
             </List>
@@ -139,15 +143,22 @@ export default function Usuarios() {
           )}
 
           <Form onSubmit={handleSubmit}>
+
             <h2>Adicionar Usuário</h2>
+
             <Input placeholder="Nome Completo" value={nome} onChange={(e) => setNome(e.target.value)} />
+
             <Input type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
+
             <Input placeholder="Telefone" value={telefone} onChange={(e) => setTelefone(e.target.value)} />
+
             <Select value={tipoUsuario} onChange={(e) => setTipoUsuario(e.target.value)}>
               <option value="comum">Comum</option>
               <option value="administrador">Administrador</option>
             </Select>
+
             <Button type="submit">Adicionar</Button>
+
           </Form>
         </>
       )}
